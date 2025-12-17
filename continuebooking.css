@@ -1,0 +1,9 @@
+.parth{
+    box-shadow: 5px  5px 5px black;
+    
+}
+.parth1{
+    display: flex ;
+    justify-content: space-between;
+    font-size: 20px;
+}

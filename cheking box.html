@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./cheking.css" />
+    <link rel="stylesheet" href="./salon.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body style="background-color: #ddb2c8">
+    <nav class="navbar navbar-expand-lg" style="background-color: pink">
+      <div class="container">
+        <div
+          class="parth d-flex justify-content-center align-items-center"
+          style="
+            height: 40px;
+            width: 50px;
+            border-radius: 50px;
+            background-color: palevioletred;
+          "
+        >
+          <b style="color: white">B</b>
+        </div>
+        <h1>Belle Salon</h1>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+          <form class="d-flex" role="search">
+            <i
+              class="bi bi-calendar-check d-flex justify-content-center align-items-center"
+            ></i>
+            <button class="btn" type="submit">Check Booking</button>
+            <button class="btn" style="background-color: #ec4899" type="submit">
+              <i class="bi bi-telephone"></i> Call Us
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <br />
+
+    <div
+      class="container d-flex flex-column justify-content-center align-items-center"
+    >
+      <div class="d-flex flex-column justify-content-center align-items-center">
+        <h1>Check Your Bookings</h1>
+        <p>
+          Enter your WhatsApp number to view all your appointments and their
+          current status.
+        </p>
+      </div>
+    </div>
+    <br />
+
+
+     <div
+      class="container d-flex flex-column justify-content-center align-items-center">
+      <div
+        class="d-flex flex-column justify-content-center align-items-center rounded p-3"
+        style="background-color: white"
+      >
+       <p><i class="bi bi-whatsapp"></i> WhatsApp Number</p>
+       
+        <div class="d-flex flex-column ">
+       
+            <input  class=""
+            style="padding: 10px 30px; border-radius: 10px; font-size: 20px"type="text" placeholder="xxxxx-xxxxx" id="num" />
+          </button>
+          <br>
+          <button id="btn"
+            style="
+              padding: 10px 30px;
+              border-radius: 10px;
+              font-size: 20px;
+              background-color: #ec4899;
+            "
+          >
+            check Bookings
+          </button>
+           <div id="output"></div>
+        </div>
+      </div>
+    </div>
+<!-- 
+    <h1>Check booking</h1>
+
+    <input type="text" placeholder="Enter num" id="num" />
+    <button id="btn">Check Booking</button>
+
+    <div id="output"></div> -->
+
+
+
+    
+
+    <br />
+    <br />
+    <div
+      class="container d-flex flex-column justify-content-center align-items-center"
+    >
+      <div
+        class="d-flex flex-column justify-content-center align-items-center rounded p-3"
+        style="background-color: white"
+      >
+        <h1>Need Help?</h1>
+        <p>
+          If you have questions about your booking or need to make changes,
+          please contact us.
+        </p>
+        <div>
+          <button
+            style="padding: 10px 30px; border-radius: 10px; font-size: 20px"
+          >
+            <i class="bi bi-telephone"></i> Call (123) 456-7890
+          </button>
+          <button
+            style="
+              padding: 10px 30px;
+              border-radius: 10px;
+              font-size: 20px;
+              background-color: #ec4899;
+            "
+          >
+            Email Support
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const btn = document.getElementById("btn");
+    
+    btn.addEventListener("click", () => {
+        const num = document.getElementById("num").value;
+      const number = localStorage.getItem("num");
+
+      if (num === number) {
+        const output = document.getElementById("output");
+
+        output.innerHTML = `
+         <div
+      class="container d-flex flex-column justify-content-center align-items-center "
+    >
+      <div
+        class="d-flex flex-column justify-content-center align-items-center rounded p-3"
+        style="background-color: white"
+      >
+       <p style="font-size: 20px"><i class="bi bi-journal"></i></p>
+        <h1>confirm bookings found</h1>
+        <p>
+          We couldn't find any appointments associated with this WhatsApp
+          number.
+        </p>
+        <div>
+          <button
+            style="padding: 10px 30px; border-radius: 10px; font-size: 20px"
+          >
+              Search Again
+          </button>
+          <button
+            style="
+              padding: 10px 30px;
+              border-radius: 10px;
+              font-size: 20px;
+              background-color: #ec4899;
+            "
+          >
+             Book New Appointment
+          </button>
+        </div>
+      </div>
+    </div>
+   
+
+    `;
+      } else {
+        const output = document.getElementById("output");
+
+        output.innerHTML = `
+         <div
+      class="container d-flex flex-column justify-content-center align-items-center"
+    >
+      <div
+        class="d-flex flex-column justify-content-center align-items-center rounded p-3"
+        style="background-color: white"
+      >
+       <p style="font-size: 20px"><i class="bi bi-journal"></i></p>
+        <h1>No bookings found</h1>
+        <p>
+          We couldn't find any appointments associated with this WhatsApp
+          number.
+        </p>
+        <div>
+          <button
+            style="padding: 10px 30px; border-radius: 10px; font-size: 20px"
+          >
+              Search Again
+          </button>
+          <button
+            style="
+              padding: 10px 30px;
+              border-radius: 10px;
+              font-size: 20px;
+              background-color: #ec4899;
+            "
+          >
+             Book New Appointment
+          </button>
+        </div>
+      </div>
+    </div>
+   
+
+        
+    `;
+      }
+    });
+  </script>
+</html>
+
+
+
+

@@ -1,0 +1,6 @@
+.ptpt{
+      transition:  transform 2s;
+}
+.ptpt:hover{
+     transform: scale(1.10);
+}
